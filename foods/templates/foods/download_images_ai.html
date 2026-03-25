@@ -1,0 +1,70 @@
+{% extends 'foods/base.html' %}
+{% load static %}
+
+{% block title %}Download Images - Food Manager{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0"><i class="fas fa-images"></i> Download Images for {{ food.name }}</h3>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted">
+                        Our system will automatically download food images from multiple sources 
+                        (Bing, Unsplash, Pexels) to build your dataset.
+                    </p>
+                    
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle"></i> <strong>Why download images?</strong>
+                        <p class="mb-0">Images help train our AI model to recognize foods better. 
+                        More diverse images = better recognition accuracy.</p>
+                    </div>
+                    
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        <div class="form-group mb-3">
+                            <label for="num_images" class="form-label fw-bold">Number of Images to Download:</label>
+                            <input type="number" class="form-control" id="num_images" 
+                                   name="num_images" min="5" max="50" value="10">
+                            <small class="form-text text-muted">Recommended: 10-20 images per food</small>
+                        </div>
+                        
+                        <div class="alert alert-warning">
+                            <i class="fas fa-clock"></i> This may take a few moments depending on your internet connection.
+                        </div>
+                        
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success btn-lg" id="download-btn">
+                                <i class="fas fa-download"></i> Download Images Now
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <hr>
+                    
+                    <p class="text-muted small">
+                        After downloading images, the model will learn from them to recognize {{ food.name }} 
+                        with higher accuracy when you upload photos.
+                    </p>
+                    
+                    <a href="{% url 'food_detail' food.slug %}" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Back to Food Details
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.querySelector('form').addEventListener('submit', function() {
+    const btn = document.getElementById('download-btn');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Downloading...';
+});
+</script>
+{% endblock %}

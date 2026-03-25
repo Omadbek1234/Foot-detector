@@ -1,0 +1,352 @@
+INFO 2026-03-25 11:42:36,107 autoreload 18561 134589711999104 Watching for file changes with StatReloader
+INFO 2026-03-25 11:43:04,476 basehttp 18561 134589551998656 "GET /api/docs/ HTTP/1.1" 200 4669
+INFO 2026-03-25 11:43:16,157 basehttp 18561 134589551998656 "GET /admin/ HTTP/1.1" 302 0
+ERROR 2026-03-25 11:43:28,284 log 18561 134589551998656 Internal Server Error: /api/v1/foods/
+Traceback (most recent call last):
+  File "/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/venv/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/venv/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/venv/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 56, in wrapper_view
+    return view_func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/venv/lib/python3.12/site-packages/rest_framework/viewsets.py", line 125, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/venv/lib/python3.12/site-packages/rest_framework/views.py", line 515, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/venv/lib/python3.12/site-packages/rest_framework/views.py", line 475, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/venv/lib/python3.12/site-packages/rest_framework/views.py", line 486, in raise_uncaught_exception
+    raise exc
+  File "/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/venv/lib/python3.12/site-packages/rest_framework/views.py", line 512, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/venv/lib/python3.12/site-packages/rest_framework/mixins.py", line 43, in list
+    return self.get_paginated_response(serializer.data)
+                                       ^^^^^^^^^^^^^^^
+  File "/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 809, in data
+    ret = super().data
+          ^^^^^^^^^^^^
+  File "/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 251, in data
+    self._data = self.to_representation(self.instance)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 728, in to_representation
+    self.child.to_representation(item) for item in iterable
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 537, in to_representation
+    for field in fields:
+  File "/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 398, in _readable_fields
+    for field in self.fields.values():
+                 ^^^^^^^^^^^
+  File "/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/venv/lib/python3.12/site-packages/django/utils/functional.py", line 57, in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ^^^^^^^^^^^^^^^^^^^
+  File "/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 386, in fields
+    for key, value in self.get_fields().items():
+                      ^^^^^^^^^^^^^^^^^
+  File "/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 1101, in get_fields
+    field_names = self.get_field_names(declared_fields, info)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 1204, in get_field_names
+    assert field_name in fields, (
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: The field 'bmi_data' was declared on serializer FoodSerializer, but has not been included in the 'fields' option.
+ERROR 2026-03-25 11:43:28,287 basehttp 18561 134589551998656 "GET /api/v1/foods/ HTTP/1.1" 500 157296
+ERROR 2026-03-25 11:43:47,331 log 18561 134589551998656 Internal Server Error: /api/v1/foods/
+Traceback (most recent call last):
+  File "/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/venv/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/venv/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/venv/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 56, in wrapper_view
+    return view_func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/venv/lib/python3.12/site-packages/rest_framework/viewsets.py", line 125, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/venv/lib/python3.12/site-packages/rest_framework/views.py", line 515, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/venv/lib/python3.12/site-packages/rest_framework/views.py", line 475, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/venv/lib/python3.12/site-packages/rest_framework/views.py", line 486, in raise_uncaught_exception
+    raise exc
+  File "/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/venv/lib/python3.12/site-packages/rest_framework/views.py", line 512, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/venv/lib/python3.12/site-packages/rest_framework/mixins.py", line 43, in list
+    return self.get_paginated_response(serializer.data)
+                                       ^^^^^^^^^^^^^^^
+  File "/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 809, in data
+    ret = super().data
+          ^^^^^^^^^^^^
+  File "/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 251, in data
+    self._data = self.to_representation(self.instance)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 728, in to_representation
+    self.child.to_representation(item) for item in iterable
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 537, in to_representation
+    for field in fields:
+  File "/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 398, in _readable_fields
+    for field in self.fields.values():
+                 ^^^^^^^^^^^
+  File "/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/venv/lib/python3.12/site-packages/django/utils/functional.py", line 57, in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ^^^^^^^^^^^^^^^^^^^
+  File "/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 386, in fields
+    for key, value in self.get_fields().items():
+                      ^^^^^^^^^^^^^^^^^
+  File "/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 1101, in get_fields
+    field_names = self.get_field_names(declared_fields, info)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 1204, in get_field_names
+    assert field_name in fields, (
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: The field 'bmi_data' was declared on serializer FoodSerializer, but has not been included in the 'fields' option.
+ERROR 2026-03-25 11:43:47,333 basehttp 18561 134589551998656 "GET /api/v1/foods/ HTTP/1.1" 500 157296
+INFO 2026-03-25 11:43:47,334 basehttp 18561 134589551998656 - Broken pipe from ('127.0.0.1', 58622)
+ERROR 2026-03-25 11:43:54,621 log 18561 134589551998656 Internal Server Error: /api/v1/foods/
+Traceback (most recent call last):
+  File "/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/venv/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/venv/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/venv/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 56, in wrapper_view
+    return view_func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/venv/lib/python3.12/site-packages/rest_framework/viewsets.py", line 125, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/venv/lib/python3.12/site-packages/rest_framework/views.py", line 515, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/venv/lib/python3.12/site-packages/rest_framework/views.py", line 475, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/venv/lib/python3.12/site-packages/rest_framework/views.py", line 486, in raise_uncaught_exception
+    raise exc
+  File "/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/venv/lib/python3.12/site-packages/rest_framework/views.py", line 512, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/venv/lib/python3.12/site-packages/rest_framework/mixins.py", line 43, in list
+    return self.get_paginated_response(serializer.data)
+                                       ^^^^^^^^^^^^^^^
+  File "/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 809, in data
+    ret = super().data
+          ^^^^^^^^^^^^
+  File "/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 251, in data
+    self._data = self.to_representation(self.instance)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 728, in to_representation
+    self.child.to_representation(item) for item in iterable
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 537, in to_representation
+    for field in fields:
+  File "/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 398, in _readable_fields
+    for field in self.fields.values():
+                 ^^^^^^^^^^^
+  File "/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/venv/lib/python3.12/site-packages/django/utils/functional.py", line 57, in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ^^^^^^^^^^^^^^^^^^^
+  File "/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 386, in fields
+    for key, value in self.get_fields().items():
+                      ^^^^^^^^^^^^^^^^^
+  File "/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 1101, in get_fields
+    field_names = self.get_field_names(declared_fields, info)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 1204, in get_field_names
+    assert field_name in fields, (
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: The field 'bmi_data' was declared on serializer FoodSerializer, but has not been included in the 'fields' option.
+ERROR 2026-03-25 11:43:54,624 basehttp 18561 134589551998656 "GET /api/v1/foods/ HTTP/1.1" 500 157296
+INFO 2026-03-25 11:44:16,065 autoreload 18561 134589711999104 /home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/foods/serializers.py changed, reloading.
+INFO 2026-03-25 11:44:16,599 autoreload 19455 136971220275328 Watching for file changes with StatReloader
+INFO 2026-03-25 11:45:14,585 autoreload 19879 137283552411776 Watching for file changes with StatReloader
+INFO 2026-03-25 11:45:16,146 autoreload 19879 137283552411776 /home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/foods/serializers.py changed, reloading.
+INFO 2026-03-25 11:45:16,638 autoreload 19917 140707916284032 Watching for file changes with StatReloader
+INFO 2026-03-25 11:46:33,044 basehttp 19917 140707754931904 "GET /api/v1/foods/?format=json HTTP/1.1" 200 9719
+INFO 2026-03-25 11:47:43,656 basehttp 19917 140707754931904 "GET /admin/ HTTP/1.1" 302 0
+INFO 2026-03-25 11:47:43,676 basehttp 19917 140707754931904 "GET /admin/login/?next=/admin/ HTTP/1.1" 200 4190
+INFO 2026-03-25 11:47:43,749 basehttp 19917 140707745490624 "GET /static/admin/css/dark_mode.css HTTP/1.1" 200 2929
+INFO 2026-03-25 11:47:43,750 basehttp 19917 140707736049344 "GET /static/admin/css/nav_sidebar.css HTTP/1.1" 200 2694
+INFO 2026-03-25 11:47:43,752 basehttp 19917 140707754931904 "GET /static/admin/css/base.css HTTP/1.1" 200 21310
+INFO 2026-03-25 11:47:43,753 basehttp 19917 140707727656640 "GET /static/admin/css/login.css HTTP/1.1" 200 958
+INFO 2026-03-25 11:47:43,754 basehttp 19917 140707719263936 "GET /static/admin/css/responsive.css HTTP/1.1" 200 18559
+INFO 2026-03-25 11:47:43,903 basehttp 19917 140707754931904 "GET /static/admin/js/theme.js HTTP/1.1" 200 1943
+INFO 2026-03-25 11:47:43,903 basehttp 19917 140707719263936 "GET /static/admin/js/nav_sidebar.js HTTP/1.1" 200 3063
+WARNING 2026-03-25 11:47:43,994 log 19917 140707719263936 Not Found: /favicon.ico
+WARNING 2026-03-25 11:47:43,995 basehttp 19917 140707719263936 "GET /favicon.ico HTTP/1.1" 404 6026
+INFO 2026-03-25 11:47:47,585 basehttp 19917 140707719263936 "POST /admin/login/?next=/admin/ HTTP/1.1" 302 0
+INFO 2026-03-25 11:47:47,601 basehttp 19917 140707719263936 "GET /admin/ HTTP/1.1" 200 9865
+INFO 2026-03-25 11:47:47,659 basehttp 19917 140707719263936 "GET /static/admin/css/dashboard.css HTTP/1.1" 200 441
+INFO 2026-03-25 11:47:47,711 basehttp 19917 140707719263936 "GET /static/admin/img/icon-addlink.svg HTTP/1.1" 200 331
+INFO 2026-03-25 11:47:47,713 basehttp 19917 140707754931904 "GET /static/admin/img/icon-changelink.svg HTTP/1.1" 200 380
+INFO 2026-03-25 11:47:55,845 basehttp 19917 140707719263936 "GET / HTTP/1.1" 200 7505
+INFO 2026-03-25 11:47:55,865 basehttp 19917 140707719263936 "GET /static/foods/css/style.css HTTP/1.1" 200 7862
+INFO 2026-03-25 11:48:06,055 basehttp 19917 140707719263936 "GET /foods/ HTTP/1.1" 200 41680
+INFO 2026-03-25 11:48:11,583 basehttp 19917 140707719263936 "GET /upload-image/ HTTP/1.1" 200 5025
+WARNING 2026-03-25 11:48:24,457 ml_model 19917 140707719263936 TensorFlow not available. Local YOLOv8 recognition disabled. Using OpenAI Vision API fallback.
+ERROR 2026-03-25 11:48:24,457 ml_model 19917 140707719263936 Failed to load model: name 'keras' is not defined
+ERROR 2026-03-25 11:48:24,457 ml_model 19917 140707719263936 Model not loaded. Call load_model() first.
+INFO 2026-03-25 11:48:24,458 views 19917 140707719263936 Prediction result: {'food_name': None, 'confidence': 0.0, 'all_predictions': [], 'recognized': False}
+INFO 2026-03-25 11:48:24,460 basehttp 19917 140707719263936 "POST /upload-image/ HTTP/1.1" 200 4517
+INFO 2026-03-25 11:48:31,300 basehttp 19917 140707719263936 "POST /upload-image/ HTTP/1.1" 302 0
+INFO 2026-03-25 11:48:31,309 basehttp 19917 140707719263936 "GET /upload-image/ HTTP/1.1" 200 5337
+INFO 2026-03-25 11:48:34,878 basehttp 19917 140707719263936 "GET /upload-image/ HTTP/1.1" 200 5025
+INFO 2026-03-25 11:48:36,985 views 19917 140707719263936 Starting model retraining...
+INFO 2026-03-25 11:48:36,985 ml_model 19917 140707719263936 Starting model training...
+INFO 2026-03-25 11:48:36,986 ml_model 19917 140707719263936 Found 2 food classes: ['plov', 'shashlik']
+ERROR 2026-03-25 11:48:36,986 views 19917 140707719263936 Model retraining error: name 'keras' is not defined
+INFO 2026-03-25 11:48:36,988 basehttp 19917 140707719263936 "GET /retrain-model/ HTTP/1.1" 302 0
+INFO 2026-03-25 11:48:37,014 basehttp 19917 140707719263936 "GET /foods/ HTTP/1.1" 200 42031
+INFO 2026-03-25 11:48:39,615 views 19917 140707719263936 Starting model retraining...
+INFO 2026-03-25 11:48:39,618 ml_model 19917 140707719263936 Starting model training...
+INFO 2026-03-25 11:48:39,619 ml_model 19917 140707719263936 Found 2 food classes: ['plov', 'shashlik']
+ERROR 2026-03-25 11:48:39,619 views 19917 140707719263936 Model retraining error: name 'keras' is not defined
+INFO 2026-03-25 11:48:39,621 basehttp 19917 140707719263936 "GET /retrain-model/ HTTP/1.1" 302 0
+INFO 2026-03-25 11:48:39,644 basehttp 19917 140707719263936 "GET /foods/ HTTP/1.1" 200 42031
+INFO 2026-03-25 11:48:46,023 basehttp 19917 140707719263936 "GET /food/shashlik/ HTTP/1.1" 200 21322
+INFO 2026-03-25 11:48:46,048 basehttp 19917 140707719263936 "GET /api/check-food/?q=image_001.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:48:46,049 basehttp 19917 140707754931904 "GET /api/check-food/?q=image_002.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:48:46,113 basehttp 19917 140707754931904 "GET /api/check-food/?q=image_004.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:48:46,113 basehttp 19917 140707719263936 "GET /api/check-food/?q=image_003.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:48:46,113 basehttp 19917 140707736049344 "GET /api/check-food/?q=image_006.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:48:46,114 basehttp 19917 140707745490624 "GET /api/check-food/?q=image_007.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:48:46,115 basehttp 19917 140707727656640 "GET /api/check-food/?q=image_005.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:48:46,115 basehttp 19917 140706958014144 "GET /api/check-food/?q=image_008.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:48:46,130 basehttp 19917 140707736049344 "GET /api/check-food/?q=image_010.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:48:46,130 basehttp 19917 140707754931904 "GET /api/check-food/?q=image_009.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:48:46,132 basehttp 19917 140707727656640 "GET /api/check-food/?q=image_013.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:48:46,132 basehttp 19917 140707745490624 "GET /api/check-food/?q=image_012.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:48:46,133 basehttp 19917 140706958014144 "GET /api/check-food/?q=image_011.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:48:46,159 basehttp 19917 140707719263936 "GET /api/check-food/?q=image_014.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:48:46,194 basehttp 19917 140707745490624 "GET /api/check-food/?q=image_016.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:48:46,196 basehttp 19917 140707727656640 "GET /api/check-food/?q=image_017.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:48:46,197 basehttp 19917 140706958014144 "GET /api/check-food/?q=image_015.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:48:46,197 basehttp 19917 140707736049344 "GET /api/check-food/?q=image_019.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:48:46,197 basehttp 19917 140707754931904 "GET /api/check-food/?q=image_018.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:48:46,204 basehttp 19917 140707719263936 "GET /api/check-food/?q=image_020.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:48:52,860 basehttp 19917 140707719263936 "GET /upload-image/ HTTP/1.1" 200 5025
+ERROR 2026-03-25 11:49:03,177 ml_model 19917 140707719263936 Model not loaded. Call load_model() first.
+INFO 2026-03-25 11:49:03,177 views 19917 140707719263936 Prediction result: {'food_name': None, 'confidence': 0.0, 'all_predictions': [], 'recognized': False}
+INFO 2026-03-25 11:49:03,181 basehttp 19917 140707719263936 "POST /upload-image/ HTTP/1.1" 200 4517
+INFO 2026-03-25 11:49:06,673 basehttp 19917 140707719263936 "GET / HTTP/1.1" 200 7505
+INFO 2026-03-25 11:49:09,783 basehttp 19917 140707719263936 "POST /search/ HTTP/1.1" 302 0
+INFO 2026-03-25 11:49:09,799 basehttp 19917 140707719263936 "GET /food/plov/ HTTP/1.1" 200 25325
+INFO 2026-03-25 11:49:09,868 basehttp 19917 140707719263936 "GET /api/check-food/?q=image_007.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:49:09,868 basehttp 19917 140707754931904 "GET /api/check-food/?q=image_011.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:49:09,929 basehttp 19917 140707736049344 "GET /api/check-food/?q=image_021.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:49:09,936 basehttp 19917 140707754931904 "GET /api/check-food/?q=image_014.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:49:09,936 basehttp 19917 140707745490624 "GET /api/check-food/?q=image_023.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:49:09,937 basehttp 19917 140706958014144 "GET /api/check-food/?q=image_022.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:49:09,942 basehttp 19917 140707719263936 "GET /api/check-food/?q=image_012.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:49:09,942 basehttp 19917 140707727656640 "GET /api/check-food/?q=image_020.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:49:09,964 basehttp 19917 140707736049344 "GET /api/check-food/?q=image_024.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:49:09,965 basehttp 19917 140707745490624 "GET /api/check-food/?q=image_025.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:49:09,966 basehttp 19917 140706958014144 "GET /api/check-food/?q=image_026.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:49:09,968 basehttp 19917 140707727656640 "GET /api/check-food/?q=image_028.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:49:09,969 basehttp 19917 140707754931904 "GET /api/check-food/?q=image_027.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:49:09,996 basehttp 19917 140707719263936 "GET /api/check-food/?q=image_029.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:49:10,077 basehttp 19917 140707754931904 "GET /api/check-food/?q=image_031.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:49:10,082 basehttp 19917 140707719263936 "GET /api/check-food/?q=image_035.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:49:10,089 basehttp 19917 140706958014144 "GET /api/check-food/?q=image_032.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:49:10,091 basehttp 19917 140707727656640 "GET /api/check-food/?q=image_030.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:49:10,092 basehttp 19917 140707736049344 "GET /api/check-food/?q=image_033.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:49:10,092 basehttp 19917 140707745490624 "GET /api/check-food/?q=image_034.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:49:10,104 basehttp 19917 140707736049344 "GET /api/check-food/?q=image_037.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:49:10,106 basehttp 19917 140707745490624 "GET /api/check-food/?q=image_036.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:49:10,124 basehttp 19917 140707754931904 "GET /api/check-food/?q=image_038.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:49:10,131 basehttp 19917 140707719263936 "GET /api/check-food/?q=image_039.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:49:10,139 basehttp 19917 140706958014144 "GET /api/check-food/?q=image_040.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:49:24,484 basehttp 19917 140706958014144 "GET /foods/ HTTP/1.1" 200 41680
+INFO 2026-03-25 11:49:35,662 basehttp 19917 140706958014144 "GET /food/chuchvara/ HTTP/1.1" 200 6156
+INFO 2026-03-25 11:49:39,646 basehttp 19917 140706958014144 "GET /food/chuchvara/download-images/ HTTP/1.1" 200 4336
+INFO 2026-03-25 11:49:52,877 basehttp 19917 140706958014144 "GET /food/shashlik/ HTTP/1.1" 200 21322
+INFO 2026-03-25 11:49:52,907 basehttp 19917 140706958014144 "GET /api/check-food/?q=image_001.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:49:52,908 basehttp 19917 140707719263936 "GET /api/check-food/?q=image_002.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:49:52,967 basehttp 19917 140707745490624 "GET /api/check-food/?q=image_006.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:49:52,969 basehttp 19917 140706958014144 "GET /api/check-food/?q=image_003.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:49:52,974 basehttp 19917 140707727656640 "GET /api/check-food/?q=image_008.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:49:52,974 basehttp 19917 140707719263936 "GET /api/check-food/?q=image_004.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:49:52,978 basehttp 19917 140707736049344 "GET /api/check-food/?q=image_007.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:49:52,978 basehttp 19917 140707754931904 "GET /api/check-food/?q=image_005.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:49:52,990 basehttp 19917 140707745490624 "GET /api/check-food/?q=image_009.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:49:52,991 basehttp 19917 140707719263936 "GET /api/check-food/?q=image_010.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:49:52,994 basehttp 19917 140707727656640 "GET /api/check-food/?q=image_011.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:49:52,997 basehttp 19917 140707754931904 "GET /api/check-food/?q=image_012.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:49:52,998 basehttp 19917 140707736049344 "GET /api/check-food/?q=image_013.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:49:53,016 basehttp 19917 140706958014144 "GET /api/check-food/?q=image_014.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:49:53,048 basehttp 19917 140707745490624 "GET /api/check-food/?q=image_016.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:49:53,049 basehttp 19917 140707719263936 "GET /api/check-food/?q=image_015.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:49:53,051 basehttp 19917 140707754931904 "GET /api/check-food/?q=image_018.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:49:53,054 basehttp 19917 140707727656640 "GET /api/check-food/?q=image_017.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:49:53,054 basehttp 19917 140707736049344 "GET /api/check-food/?q=image_019.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:49:53,061 basehttp 19917 140706958014144 "GET /api/check-food/?q=image_020.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:49:58,328 basehttp 19917 140706958014144 "GET /food/shashlik/download-images/ HTTP/1.1" 200 4330
+INFO 2026-03-25 11:50:00,317 views 19917 140706958014144 Starting image download for food: Shashlik
+INFO 2026-03-25 11:50:00,321 utils 19917 140706958014144 Dataset folder created/verified: /home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/dataset/shashlik
+INFO 2026-03-25 11:50:00,321 utils 19917 140706958014144 Starting to download 20 images for Shashlik
+INFO 2026-03-25 11:50:51,960 utils 19917 140706958014144 Saved image: image_001.jpg
+INFO 2026-03-25 11:50:51,981 utils 19917 140706958014144 Saved image: image_002.jpg
+INFO 2026-03-25 11:50:52,441 utils 19917 140706958014144 Saved image: image_003.jpg
+INFO 2026-03-25 11:50:52,469 utils 19917 140706958014144 Saved image: image_004.jpg
+INFO 2026-03-25 11:50:52,473 utils 19917 140706958014144 Saved image: image_005.jpg
+INFO 2026-03-25 11:50:52,486 utils 19917 140706958014144 Saved image: image_006.jpg
+INFO 2026-03-25 11:50:52,502 utils 19917 140706958014144 Saved image: image_007.jpg
+INFO 2026-03-25 11:50:52,516 utils 19917 140706958014144 Saved image: image_008.jpg
+INFO 2026-03-25 11:50:52,531 utils 19917 140706958014144 Saved image: image_009.jpg
+INFO 2026-03-25 11:50:52,546 utils 19917 140706958014144 Saved image: image_010.jpg
+INFO 2026-03-25 11:50:52,550 utils 19917 140706958014144 Saved image: image_011.jpg
+INFO 2026-03-25 11:50:52,567 utils 19917 140706958014144 Saved image: image_012.jpg
+INFO 2026-03-25 11:50:52,583 utils 19917 140706958014144 Saved image: image_013.jpg
+INFO 2026-03-25 11:50:52,586 utils 19917 140706958014144 Saved image: image_014.jpg
+INFO 2026-03-25 11:50:52,844 utils 19917 140706958014144 Saved image: image_015.jpg
+INFO 2026-03-25 11:50:52,865 utils 19917 140706958014144 Saved image: image_016.jpg
+INFO 2026-03-25 11:50:52,896 utils 19917 140706958014144 Saved image: image_017.jpg
+INFO 2026-03-25 11:50:52,909 utils 19917 140706958014144 Saved image: image_018.jpg
+INFO 2026-03-25 11:50:52,921 utils 19917 140706958014144 Saved image: image_019.jpg
+INFO 2026-03-25 11:50:53,150 utils 19917 140706958014144 Saved image: image_020.jpg
+INFO 2026-03-25 11:50:53,151 utils 19917 140706958014144 Download complete: 20 successful, 0 failed
+ERROR 2026-03-25 11:50:53,164 views 19917 140706958014144 Error creating FoodImage record: [Errno 2] No such file or directory: '/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/dataset/shashlik/image_001.jpg'
+ERROR 2026-03-25 11:50:53,164 views 19917 140706958014144 Error creating FoodImage record: [Errno 2] No such file or directory: '/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/dataset/shashlik/image_002.jpg'
+ERROR 2026-03-25 11:50:53,164 views 19917 140706958014144 Error creating FoodImage record: [Errno 2] No such file or directory: '/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/dataset/shashlik/image_003.jpg'
+ERROR 2026-03-25 11:50:53,164 views 19917 140706958014144 Error creating FoodImage record: [Errno 2] No such file or directory: '/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/dataset/shashlik/image_004.jpg'
+ERROR 2026-03-25 11:50:53,164 views 19917 140706958014144 Error creating FoodImage record: [Errno 2] No such file or directory: '/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/dataset/shashlik/image_005.jpg'
+ERROR 2026-03-25 11:50:53,164 views 19917 140706958014144 Error creating FoodImage record: [Errno 2] No such file or directory: '/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/dataset/shashlik/image_006.jpg'
+ERROR 2026-03-25 11:50:53,168 views 19917 140706958014144 Error creating FoodImage record: [Errno 2] No such file or directory: '/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/dataset/shashlik/image_008.jpg'
+ERROR 2026-03-25 11:50:53,171 views 19917 140706958014144 Error creating FoodImage record: [Errno 2] No such file or directory: '/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/dataset/shashlik/image_010.jpg'
+ERROR 2026-03-25 11:50:53,180 views 19917 140706958014144 Error creating FoodImage record: [Errno 2] No such file or directory: '/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/dataset/shashlik/image_013.jpg'
+ERROR 2026-03-25 11:50:53,184 views 19917 140706958014144 Error creating FoodImage record: [Errno 2] No such file or directory: '/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/dataset/shashlik/image_015.jpg'
+ERROR 2026-03-25 11:50:53,187 views 19917 140706958014144 Error creating FoodImage record: [Errno 2] No such file or directory: '/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/dataset/shashlik/image_017.jpg'
+ERROR 2026-03-25 11:50:53,187 views 19917 140706958014144 Error creating FoodImage record: [Errno 2] No such file or directory: '/home/omadbek/Desktop/Antigravity/Fooddetector/foods-detected-main/dataset/shashlik/image_018.jpg'
+INFO 2026-03-25 11:50:53,197 basehttp 19917 140706958014144 "POST /food/shashlik/download-images/ HTTP/1.1" 302 0
+INFO 2026-03-25 11:50:53,204 basehttp 19917 140706958014144 "GET /food/shashlik/ HTTP/1.1" 200 12588
+INFO 2026-03-25 11:50:53,269 basehttp 19917 140706958014144 "GET /api/check-food/?q=image_007.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:50:53,273 basehttp 19917 140707736049344 "GET /api/check-food/?q=image_009.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:50:53,324 basehttp 19917 140707736049344 "GET /api/check-food/?q=image_011.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:50:53,326 basehttp 19917 140707727656640 "GET /api/check-food/?q=image_012.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:50:53,326 basehttp 19917 140707745490624 "GET /api/check-food/?q=image_019.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:50:53,329 basehttp 19917 140706958014144 "GET /api/check-food/?q=image_020.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:50:53,330 basehttp 19917 140707754931904 "GET /api/check-food/?q=image_014.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:50:53,334 basehttp 19917 140707719263936 "GET /api/check-food/?q=image_016.jpg HTTP/1.1" 200 31
+INFO 2026-03-25 11:51:06,358 basehttp 19917 140706958014144 "GET /api/v1/ HTTP/1.1" 200 6504
+INFO 2026-03-25 11:51:06,372 basehttp 19917 140706958014144 "GET /static/rest_framework/css/bootstrap.min.css HTTP/1.1" 200 121457
+INFO 2026-03-25 11:51:06,375 basehttp 19917 140707719263936 "GET /static/rest_framework/css/bootstrap-tweaks.css HTTP/1.1" 200 3426
+INFO 2026-03-25 11:51:06,377 basehttp 19917 140707754931904 "GET /static/rest_framework/css/prettify.css HTTP/1.1" 200 817
+INFO 2026-03-25 11:51:06,378 basehttp 19917 140707727656640 "GET /static/rest_framework/css/default.css HTTP/1.1" 200 1152
+INFO 2026-03-25 11:51:06,380 basehttp 19917 140707736049344 "GET /static/rest_framework/js/ajax-form.js HTTP/1.1" 200 3796
+INFO 2026-03-25 11:51:06,381 basehttp 19917 140707745490624 "GET /static/rest_framework/js/jquery-3.7.1.min.js HTTP/1.1" 200 87533
+INFO 2026-03-25 11:51:06,391 basehttp 19917 140706958014144 "GET /static/rest_framework/js/default.js HTTP/1.1" 200 1268
+INFO 2026-03-25 11:51:06,391 basehttp 19917 140707727656640 "GET /static/rest_framework/js/csrf.js HTTP/1.1" 200 1793
+INFO 2026-03-25 11:51:06,392 basehttp 19917 140707754931904 "GET /static/rest_framework/js/prettify-min.js HTTP/1.1" 200 13632
+INFO 2026-03-25 11:51:06,393 basehttp 19917 140707736049344 "GET /static/rest_framework/js/load-ajax-form.js HTTP/1.1" 200 59
+INFO 2026-03-25 11:51:06,393 basehttp 19917 140707719263936 "GET /static/rest_framework/js/bootstrap.min.js HTTP/1.1" 200 39680
+INFO 2026-03-25 11:51:06,446 basehttp 19917 140707754931904 "GET /static/rest_framework/img/grid.png HTTP/1.1" 200 1458

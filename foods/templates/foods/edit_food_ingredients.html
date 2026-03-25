@@ -1,0 +1,320 @@
+{% extends 'foods/base.html' %}
+{% load static %}
+
+{% block title %}Edit Food Ingredients - Food Manager{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card shadow">
+                <div class="card-header bg-success text-white">
+                    <h3 class="mb-0"><i class="fas fa-leaf"></i> Edit Ingredients for {{ food.name }}</h3>
+                </div>
+                <div class="card-body">
+                    
+                    <div class="row">
+                        <!-- Ingredients Editor -->
+                        <div class="col-md-8">
+                            <form method="post" id="ingredients-form">
+                                {% csrf_token %}
+                                
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Ingredients List:</label>
+                                    <div id="ingredients-editor" class="ingredients-table mb-3">
+                                        <!-- Will be populated by JavaScript -->
+                                    </div>
+                                    <button type="button" class="btn btn-sm btn-outline-primary" onclick="addIngredient()">
+                                        <i class="fas fa-plus"></i> Add Ingredient
+                                    </button>
+                                </div>
+                                
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <h5>Nutrition (per 100g)</h5>
+                                        <div class="form-group">
+                                            <label class="form-label">Calories:</label>
+                                            <input type="number" class="form-control" id="nutrition-calories" 
+                                                   placeholder="0" step="0.1">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Protein (g):</label>
+                                            <input type="number" class="form-control" id="nutrition-protein" 
+                                                   placeholder="0" step="0.1">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Fat (g):</label>
+                                            <input type="number" class="form-control" id="nutrition-fat" 
+                                                   placeholder="0" step="0.1">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Carbohydrates (g):</label>
+                                            <input type="number" class="form-control" id="nutrition-carbs" 
+                                                   placeholder="0" step="0.1">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Fiber (g):</label>
+                                            <input type="number" class="form-control" id="nutrition-fiber" 
+                                                   placeholder="0" step="0.1">
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-6">
+                                        <h5>Other Information</h5>
+                                        <div class="form-group">
+                                            <label class="form-label">Category:</label>
+                                            <select class="form-control" id="ingredient-category">
+                                                <option value="other">Other</option>
+                                                <option value="vegetable">Vegetable</option>
+                                                <option value="fruit">Fruit</option>
+                                                <option value="meat">Meat</option>
+                                                <option value="dairy">Dairy</option>
+                                                <option value="grain">Grain</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Preparation:</label>
+                                            <textarea class="form-control" id="ingredient-preparation" 
+                                                     placeholder="e.g., Boiled, Fried, Raw" rows="4"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <hr>
+                                
+                                <div class="d-grid gap-2 d-sm-flex justify-content-sm-end">
+                                    <button type="button" class="btn btn-warning" onclick="useAICompletion()">
+                                        <i class="fas fa-magic"></i> Use AI Completion
+                                    </button>
+                                    <button type="submit" class="btn btn-success">
+                                        <i class="fas fa-save"></i> Save Ingredients
+                                    </button>
+                                    <a href="{% url 'food_detail' food.slug %}" class="btn btn-secondary">
+                                        <i class="fas fa-arrow-left"></i> Cancel
+                                    </a>
+                                </div>
+                                
+                                <!-- Hidden field for JSON data -->
+                                <input type="hidden" name="ingredients_json" id="ingredients_json">
+                            </form>
+                        </div>
+                        
+                        <!-- JSON Preview -->
+                        <div class="col-md-4">
+                            <div class="alert alert-info">
+                                <h5><i class="fas fa-code"></i> JSON Preview</h5>
+                                <pre id="json-preview" style="font-size: 11px; max-height: 600px; overflow-y: auto;">
+{{ ingredients_json|safe }}
+                                </pre>
+                                <button type="button" class="btn btn-sm btn-outline-info" onclick="copyJSON()">
+                                    <i class="fas fa-copy"></i> Copy JSON
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.ingredients-table {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 10px;
+    background-color: #f9f9f9;
+}
+
+.ingredient-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+    align-items: end;
+}
+
+.ingredient-row input,
+.ingredient-row select {
+    padding: 5px 8px;
+    font-size: 12px;
+}
+
+.ingredient-row .btn-sm {
+    padding: 4px 8px;
+    font-size: 12px;
+}
+
+#json-preview {
+    background-color: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 10px;
+}
+</style>
+
+<script>
+// Load initial data
+const ingredientsData = {{ ingredients_json|safe }};
+
+document.addEventListener('DOMContentLoaded', function() {
+    renderIngredientsEditor();
+    updateJsonPreview();
+});
+
+function renderIngredientsEditor() {
+    const container = document.getElementById('ingredients-editor');
+    container.innerHTML = '';
+    
+    if (!ingredientsData.ingredients || ingredientsData.ingredients.length === 0) {
+        return;
+    }
+    
+    ingredientsData.ingredients.forEach((ing, index) => {
+        const row = document.createElement('div');
+        row.className = 'ingredient-row';
+        row.innerHTML = `
+            <div>
+                <input type="text" class="form-control form-control-sm" 
+                       value="${ing.name}" 
+                       onchange="updateIngredient(${index}, 'name', this.value)">
+            </div>
+            <div>
+                <input type="number" class="form-control form-control-sm" 
+                       value="${ing.quantity}" 
+                       step="0.1"
+                       onchange="updateIngredient(${index}, 'quantity', this.value)">
+            </div>
+            <div>
+                <select class="form-control form-control-sm" 
+                        onchange="updateIngredient(${index}, 'unit', this.value)">
+                    <option value="g" ${ing.unit === 'g' ? 'selected' : ''}>g</option>
+                    <option value="ml" ${ing.unit === 'ml' ? 'selected' : ''}>ml</option>
+                    <option value="cup" ${ing.unit === 'cup' ? 'selected' : ''}>cup</option>
+                    <option value="tbsp" ${ing.unit === 'tbsp' ? 'selected' : ''}>tbsp</option>
+                    <option value="tsp" ${ing.unit === 'tsp' ? 'selected' : ''}>tsp</option>
+                    <option value="piece" ${ing.unit === 'piece' ? 'selected' : ''}>piece</option>
+                </select>
+            </div>
+            <div>
+                <button type="button" class="btn btn-sm btn-danger" 
+                        onclick="removeIngredient(${index})">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </div>
+        `;
+        container.appendChild(row);
+    });
+    
+    // Load nutrition data
+    const nutrition = ingredientsData.nutrition_per_100g || {};
+    document.getElementById('nutrition-calories').value = nutrition.calories || 0;
+    document.getElementById('nutrition-protein').value = nutrition.protein || 0;
+    document.getElementById('nutrition-fat').value = nutrition.fat || 0;
+    document.getElementById('nutrition-carbs').value = nutrition.carbohydrates || 0;
+    document.getElementById('nutrition-fiber').value = nutrition.fiber || 0;
+    document.getElementById('ingredient-category').value = ingredientsData.category || 'other';
+    document.getElementById('ingredient-preparation').value = ingredientsData.preparation || '';
+}
+
+function addIngredient() {
+    ingredientsData.ingredients.push({
+        name: '',
+        quantity: 100,
+        unit: 'g',
+        calories_per_unit: 0
+    });
+    renderIngredientsEditor();
+    updateJsonPreview();
+}
+
+function removeIngredient(index) {
+    ingredientsData.ingredients.splice(index, 1);
+    renderIngredientsEditor();
+    updateJsonPreview();
+}
+
+function updateIngredient(index, field, value) {
+    if (field === 'quantity') {
+        ingredientsData.ingredients[index][field] = parseFloat(value);
+    } else {
+        ingredientsData.ingredients[index][field] = value;
+    }
+    updateJsonPreview();
+}
+
+function updateJsonPreview() {
+    // Update nutrition and other fields
+    ingredientsData.nutrition_per_100g = {
+        calories: parseFloat(document.getElementById('nutrition-calories').value) || 0,
+        protein: parseFloat(document.getElementById('nutrition-protein').value) || 0,
+        fat: parseFloat(document.getElementById('nutrition-fat').value) || 0,
+        carbohydrates: parseFloat(document.getElementById('nutrition-carbs').value) || 0,
+        fiber: parseFloat(document.getElementById('nutrition-fiber').value) || 0,
+    };
+    ingredientsData.category = document.getElementById('ingredient-category').value;
+    ingredientsData.preparation = document.getElementById('ingredient-preparation').value;
+    
+    const preview = document.getElementById('json-preview');
+    preview.textContent = JSON.stringify(ingredientsData, null, 2);
+}
+
+function useAICompletion() {
+    if (!confirm('This will replace your current ingredients with AI-generated suggestions. Continue?')) {
+        return;
+    }
+    
+    // Show loading
+    const btn = event.target;
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+    
+    fetch("{% url 'ai_complete_ingredients' %}", {
+        method: 'POST',
+        headers: {
+            'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value,
+        },
+        body: new FormData(document.getElementById('ingredients-form'))
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            Object.assign(ingredientsData, data.ingredients);
+            renderIngredientsEditor();
+            updateJsonPreview();
+            alert('Ingredients updated with AI suggestions!');
+        } else {
+            alert('Error: ' + data.error);
+        }
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-magic"></i> Use AI Completion';
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('Error completing ingredients');
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-magic"></i> Use AI Completion';
+    });
+}
+
+function copyJSON() {
+    const jsonText = document.getElementById('json-preview').textContent;
+    navigator.clipboard.writeText(jsonText).then(() => {
+        alert('JSON copied to clipboard!');
+    });
+}
+
+// Handle form submission
+document.getElementById('ingredients-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    updateJsonPreview();
+    document.getElementById('ingredients_json').value = JSON.stringify(ingredientsData);
+    this.submit();
+});
+
+// Update preview when nutrition fields change
+['nutrition-calories', 'nutrition-protein', 'nutrition-fat', 'nutrition-carbs', 'nutrition-fiber', 'ingredient-category', 'ingredient-preparation'].forEach(id => {
+    document.getElementById(id).addEventListener('change', updateJsonPreview);
+});
+</script>
+{% endblock %}

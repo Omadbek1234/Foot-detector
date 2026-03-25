@@ -1,0 +1,90 @@
+{% extends "foods/base.html" %}
+
+{% block title %}All Foods - Smart Food Manager{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-lg-12">
+        <h1 class="mb-4">🍽️ All Foods in Database</h1>
+
+        {% if foods %}
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Food Name</th>
+                            <th>Category</th>
+                            <th>Images</th>
+                            <th>Size</th>
+                            <th>Created</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for food in foods %}
+                            <tr>
+                                <td>
+                                    <strong>{{ food.name }}</strong><br>
+                                    <small class="text-muted">{{ food.slug }}</small>
+                                </td>
+                                <td>
+                                    {% if food.category %}
+                                        <span class="badge bg-info">{{ food.get_category_display }}</span>
+                                    {% else %}
+                                        <span class="badge bg-secondary">-</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <span class="badge bg-primary">{{ food.image_count }} 📸</span>
+                                </td>
+                                <td>
+                                    <!-- Dataset size calculation -->
+                                    <small class="text-muted">
+                                        {% if food.dataset_path %}
+                                            Dataset
+                                        {% else %}
+                                            No data
+                                        {% endif %}
+                                    </small>
+                                </td>
+                                <td>
+                                    <small class="text-muted">{{ food.created_at|date:"M d, Y" }}</small>
+                                </td>
+                                <td>
+                                    <a href="{% url 'food_detail' food.slug %}" class="btn btn-sm btn-primary">View</a>
+                                    <a href="{% url 'edit_food' food.slug %}" class="btn btn-sm btn-warning">Edit</a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="row mt-4">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">📊 Statistics</h5>
+                            <p class="mb-0">
+                                <strong>Total Foods:</strong> {{ foods|length }}<br>
+                                <strong>Total Images:</strong> {{ foods|length }} food(s)
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="alert alert-info">
+                <p class="mb-0">
+                    No foods in database yet. 
+                    <a href="{% url 'index' %}">Go to search and add one now! →</a>
+                </p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="mt-4">
+    <a href="{% url 'index' %}" class="btn btn-secondary">← Back to Search</a>
+</div>
+{% endblock %}

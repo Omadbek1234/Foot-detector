@@ -1,0 +1,57 @@
+{% extends "foods/base.html" %}
+
+{% block title %}Download Images - Smart Food Manager{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header bg-light">
+                <h3 class="mb-0">📸 Download Images: {{ food.name }}</h3>
+            </div>
+            <div class="card-body">
+                <p class="text-muted mb-4">
+                    About to download ~20 images for <strong>{{ food.name }}</strong> from Bing Images.
+                </p>
+
+                <div class="alert alert-info">
+                    <h6>📂 Dataset Structure</h6>
+                    <pre><code>dataset/
+└── {{ food.slug }}/
+    ├── image_001.jpg
+    ├── image_002.jpg
+    ├── image_003.jpg
+    └── ...</code></pre>
+                </div>
+
+                <div class="alert alert-warning">
+                    <h6>⏱️ This may take a minute...</h6>
+                    <p class="mb-0">
+                        The system will automatically:
+                        <ul class="mb-0">
+                            <li>Search Bing for {{ food.name }} images</li>
+                            <li>Download and validate each image</li>
+                            <li>Convert to JPG format</li>
+                            <li>Save to dataset folder</li>
+                            <li>Record in database</li>
+                        </ul>
+                    </p>
+                </div>
+
+                <form method="post" action="{% url 'download_images' food.slug %}">
+                    {% csrf_token %}
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            ⬇️ Start Download
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="text-center mt-4">
+            <a href="{% url 'food_detail' food.slug %}" class="btn btn-secondary">← Skip for Now</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,136 @@
+{% extends "foods/base.html" %}
+
+{% block title %}{{ food.name }} - Smart Food Manager{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                <h2 class="mb-0">{{ food.name }}</h2>
+                <div class="btn-group" role="group">
+                    <a href="{% url 'edit_food' food.slug %}" class="btn btn-warning btn-sm">✏️ Edit</a>
+                    <a href="{% url 'download_images' food.slug %}" class="btn btn-primary btn-sm">📸 Download More</a>
+                    <a href="{% url 'delete_food' food.slug %}" class="btn btn-danger btn-sm">🗑️ Delete</a>
+                </div>
+            </div>
+            <div class="card-body">
+                {% if food.description %}
+                    <h5>Description</h5>
+                    <p>{{ food.description }}</p>
+                    <hr>
+                {% endif %}
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <h6>📂 Dataset Info</h6>
+                        <p>
+                            <strong>Slug:</strong> {{ food.slug }}<br>
+                            <strong>Images:</strong> {{ image_count }}<br>
+                            <strong>Dataset Size:</strong> {{ dataset_size }} MB<br>
+                            <strong>Created:</strong> {{ food.created_at|date:"M d, Y H:i" }}
+                        </p>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>🥗 Nutrition (per 100g)</h6>
+                        <p>
+                            {% if food.calories %}
+                                <strong>Calories:</strong> {{ food.calories }} kcal<br>
+                            {% endif %}
+                            {% if food.protein %}
+                                <strong>Protein:</strong> {{ food.protein }}g<br>
+                            {% endif %}
+                            {% if food.fat %}
+                                <strong>Fat:</strong> {{ food.fat }}g<br>
+                            {% endif %}
+                            {% if food.carbohydrates %}
+                                <strong>Carbs:</strong> {{ food.carbohydrates }}g<br>
+                            {% endif %}
+                            {% if not food.calories and not food.protein and not food.fat and not food.carbohydrates %}
+                                <em>No nutrition data yet. <a href="{% url 'edit_food' food.slug %}">Add it now</a></em>
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+
+                {% if food.category %}
+                    <div class="mb-3">
+                        <strong>Category:</strong> <span class="badge bg-info">{{ food.get_category_display }}</span>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header bg-light">
+                <h5 class="mb-0">📊 Statistics</h5>
+            </div>
+            <div class="card-body">
+                <div class="stat-item mb-3">
+                    <h6>Total Images</h6>
+                    <p class="text-primary" style="font-size: 2rem; font-weight: bold;">{{ image_count }}</p>
+                </div>
+                <div class="stat-item mb-3">
+                    <h6>Dataset Folder</h6>
+                    <p class="text-muted small">{{ food.slug }}/</p>
+                </div>
+                {% if dataset_size > 0 %}
+                    <div class="stat-item">
+                        <h6>Folder Size</h6>
+                        <p class="text-muted">{{ dataset_size }} MB</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Images Gallery -->
+<div class="card mt-4">
+    <div class="card-header bg-light">
+        <h5 class="mb-0">🖼️ Dataset Images ({{ image_count }})</h5>
+    </div>
+    <div class="card-body">
+        {% if dataset_images %}
+            <div class="row g-3">
+                {% for image in dataset_images %}
+                    <div class="col-md-3 col-sm-4 col-6">
+                        <div class="image-thumbnail">
+                            <a href="#" data-bs-toggle="modal" data-bs-target="#imageModal{{ forloop.counter }}">
+                                <img 
+                                    src="{% url 'api_check_food' %}?q={{ image }}" 
+                                    alt="Image" 
+                                    class="img-fluid rounded"
+                                    style="width: 100%; height: 100%; object-fit: cover;"
+                                >
+                            </a>
+                            <p class="text-center text-muted small mt-2">{{ image }}</p>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="alert alert-info">
+                <p class="mb-0">No images yet. <a href="{% url 'download_images' food.slug %}">Download images now →</a></p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="card mt-4">
+    <div class="card-body">
+        <p class="text-muted text-center mb-0">
+            <small>
+                Dataset Path: <code>{{ food.get_dataset_folder }}</code><br>
+                ML-Ready: Images are stored in format suitable for training image classification models
+            </small>
+        </p>
+    </div>
+</div>
+
+<div class="mt-4">
+    <a href="{% url 'index' %}" class="btn btn-secondary">← Back to Search</a>
+</div>
+{% endblock %}

@@ -1,0 +1,650 @@
+{% extends "foods/base.html" %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+**🚀 Ready to get started? Run `./setup.sh` now!**---This project is created for educational and development purposes.## 📄 License---| CLI Tools | ✅ | Management commands || API Endpoints | ✅ | RESTful + web routes || Data Storage | ✅ | Structured JSON + SQL || Web Interface | ✅ | Full Django admin + custom UI || Model Training | ✅ | Auto & manual retraining || Image Download | ✅ | Bing/Unsplash/Pexels || Ingredient Completion | ✅ | LLM-based (Groq API) || Image Recognition | ✅ | CNN with confidence threshold ||---------|--------|---------|| Feature | Status | Details |## 🎉 Features Summary---- Ensure dataset folder has read/write permissions- Verify API keys and internet connection- Review `AI_SETUP_GUIDE.md` for common issues- Check logs in terminal for detailed errors## 🤝 Support---- **.env.example** - Environment template- **README.md** - This file (overview)- **AI_SETUP_GUIDE.md** - Complete API key setup- **AI_SETUP_GUIDE.md** - Detailed setup and usage guide## 📖 Documentation Files---7. **Iterate**: Improve as you add more data6. **Test Recognition**: Upload food images5. **Train Model**: `python manage.py train_food_model`4. **Add Foods**: Start with 5-10 foods3. **Explore**: Visit `http://localhost:8000`2. **Configure**: Add API keys to `.env`1. **Setup**: Run `./setup.sh`## 🎯 Next Steps---Full list in `requirements.txt````opencv-python==4.8.1.78   # CV operationsPillow==10.0.0            # Image processingbing-image-downloader      # Image searchgroq==0.4.1               # LLM APItensorflow.keras           # Neural networkstensorflow==2.14.0         # ML/CNNDjango==4.2.0              # Web framework```Key packages:## 📚 Dependencies---```chmod 755 datasetmkdir -p dataset# Check dataset folder permissions# Verify API keys in .env# Check internet connection```bash### Issue: Image download fails```python manage.py train_food_model# Then train model:# Add foods and download images first```bash### Issue: "No food classes found in dataset"```GROQ_API_KEY = os.environ.get('GROQ_API_KEY', 'your_key')# Or edit settings.pyGROQ_API_KEY=your_key# Add to .env```bash### Issue: "GROQ_API_KEY not configured"```pip install --upgrade tensorflow```bash### Issue: "No module named 'tensorflow'"## 🐛 Troubleshooting---```}    "preparation": "Cooked with spices"    "category": "grain",    },        "fiber": 1.0        "carbohydrates": 25.0,        "fat": 4.2,        "protein": 8.5,        "calories": 175,    "nutrition_per_100g": {    ],        }            "calories_per_unit": 1.3            "unit": "g",            "quantity": 250,            "name": "basmati rice",        {        },            "calories_per_unit": 1.65            "unit": "g",            "quantity": 200,            "name": "chicken",        {    "ingredients": [    "name": "Biryani",{```json### Ingredients JSON Schema```    updated_at = DateTimeField(auto_now)    created_at = DateTimeField(auto_now_add)    image_count = IntegerField()               # Total images    dataset_path = CharField()                 # Dataset folder path    ingredients = JSONField()                  # Structured data    category = CharField(choices=[...])        # Food category    carbohydrates = FloatField(blank=True)     # Grams    fat = FloatField(blank=True)               # Grams    protein = FloatField(blank=True)           # Grams    calories = IntegerField(blank=True)        # Per 100g    description = TextField(blank=True)        # Description    slug = SlugField(unique=True)              # URL slug    name = CharField(unique=True)              # Food nameclass Food(models.Model):```python### Food Model## 📊 Data Models---```IMAGE_DOWNLOAD_TIMEOUT=10MAX_IMAGES_PER_FOOD=10# Image settingsCONFIDENCE_THRESHOLD=0.75VALIDATION_SPLIT=0.2BATCH_SIZE=16EPOCHS=10# Training parametersPEXELS_API_KEY=BING_SEARCH_API_KEY=# Optional APIsGROQ_API_KEY=gsk_xxxxxxxxxxxx# LLM API```iniCreate `.env` file with:## 🔐 Environment Configuration---```)    validation_split=0.2    batch_size=16,    epochs=10,    dataset_root='dataset/',history = model.train(model = FoodImageModel()from foods.ml_model import FoodImageModel```python### Programmatically4. Model trains automatically3. Click "Retrain Model"2. Go to "All Foods" page1. Add 10+ foods with images### Via Web Interface```python manage.py train_food_model --epochs 20 --batch-size 32# Custom parameterspython manage.py train_food_model# Default parameters```bash### Via Management Command (Recommended)## 🎓 Model Training---```POST /api/complete-ingredients/         # AI ingredient completionGET  /api/model-status/                 # Get model statisticsGET  /api/check-food/?q=apple           # Check if food exists```### API Endpoints (JSON)```GET  /foods/                    # List all foodsPOST /retrain-model/            # Retrain ML modelPOST /food/<slug>/download-images-ai/  # Download imagesGET  /food/<slug>/download-images-ai/  # Download images UIPOST /food/<slug>/ingredients/  # Save ingredientsGET  /food/<slug>/              # Food detailsPOST /confirm-food/<name>/      # Confirm recognized foodPOST /upload-image/             # Process uploadGET  /upload-image/             # Upload image UIPOST /search/                   # Search foodGET  /                          # Home page```### Web Interface Routes## 🔌 API Endpoints---```}    'message': 'Downloaded 10 images for Biryani'    'images': ['/path/to/img1.jpg', ...],    'failed': 0,    'downloaded': 10,    'success': True,{# Returns:)    num_images=10    dataset_path="/path/to/dataset/biryani",    food_name="Biryani",result = service.download_food_images(# Download imagesservice = get_image_search_service()from foods.image_search import get_image_search_service```python**File**: `foods/image_search.py`### 3. Image Search Service```)    validation_split=0.2    batch_size=16,    epochs=10,    dataset_root='/path/to/dataset',model.train(# Train model}    'recognized': True  # confidence >= 0.75    ],        ('naan', 0.03)        ('rice', 0.08),        ('biryani', 0.87),    'all_predictions': [    'confidence': 0.87,    'food_name': 'biryani',{# Returns:result = model.predict("/path/to/image.jpg")# Predict from imagemodel = get_food_model()from foods.ml_model import get_food_model```python**File**: `foods/ml_model.py`### 2. ML Model (Image Recognition)```}    "preparation": "Cooked with spices"    "category": "grain",    },        "fiber": 1.0        "carbohydrates": 25.0,        "fat": 4.2,        "protein": 8.5,        "calories": 175,    "nutrition_per_100g": {    ],        ...        {"name": "basmati rice", "quantity": 250, "unit": "g"},        {"name": "chicken", "quantity": 200, "unit": "g"},    "ingredients": [    "name": "Biryani",{# Returns:)    food_description="Indian spiced rice dish"    partial_ingredients=["chicken", "rice"],    food_name="Biryani",result = complete_ingredients(# AI auto-completes ingredientsfrom foods.ai_service import complete_ingredients```python**File**: `foods/ai_service.py`### 1. AI Service (Ingredient Completion)## 🔧 Core Components---```5. Improves recognition accuracy4. Model trains on all dataset images   Or: python manage.py train_food_model3. Click "Retrain Model" button2. Go to "All Foods" page1. Add 10+ foods with images```### Scenario 3: Retrain Model```5. Model learns from new data4. Food added to database & dataset   ✓ Download images automatically   ✓ Click "Use AI Completion" for ingredients   ✓ Enter nutrition info   ✓ Click "Add Food"3. If not found:2. System checks database1. Enter food name in search```### Scenario 2: Search & Add Manually```10. Model updates with new training data9. Download images from web automatically8. User reviews and edits ingredients7. AI generates ingredients list6. User confirms name   ✓ Ask user to confirm/correct name5. If low confidence:   ✓ Show food details4. If high confidence:3. AI model predicts (e.g., "Biryani - 85% confidence")2. Upload food photo1. Click "Recognize Image" button```### Scenario 1: Add Food via Image Upload## 📖 Complete Workflow---Visit: `http://localhost:8000````python manage.py runserversource venv/bin/activate```bash### 3. Run Server```PEXELS_API_KEY=your_pexels_keyBING_SEARCH_API_KEY=your_bing_key```**Optional (for better image quality):**```GROQ_API_KEY=your_groq_key  # Free from https://console.groq.com```**Required (minimum):**```nano .env# Edit .env file with your API keys```bash### 2. Configure API Keys```./setup.shchmod +x setup.shcd /path/to/food_manager```bash### 1. Clone & Setup## 🚀 Quick Start---```└── README.md                              # This file├── AI_SETUP_GUIDE.md                      # Detailed setup guide├── .env.example                           # Environment config template├── setup.sh                               # Quick setup script├── manage.py                              # Django CLI├── requirements.txt                       # Python dependencies│   └── classes.json                       # Food class labels│   ├── food_model.h5                      # Keras model file├── models/                                # Trained model & classes│   └── food_name_2/│   │   └── image_2.jpg│   │   ├── image_1.jpg│   ├── food_name_1/├── dataset/                               # ML training data│   └── wsgi.py│   ├── urls.py                            # Project URL config│   ├── settings.py                        # Django config + AI settings├── food_manager/│   └── utils.py                           # Utility functions│   ├── urls.py                            # URL routing│   ├── forms.py                           # Django forms│   ├── views.py                           # View handlers│   ├── models.py                          # Django models + JSONField│   ├── image_search.py                    # Image downloading service│   ├── ml_model.py                        # TensorFlow CNN│   ├── ai_service.py                      # LLM (Groq) integration│   │   └── train_food_model.py            # Model training command│   ├── management/commands/│   │   └── [other templates...]│   │   ├── download_images_ai.html        # Image download UI│   │   ├── edit_food_ingredients.html     # Ingredient editor with AI│   │   ├── confirm_food_recognition.html  # Recognition confirmation│   │   ├── upload_image.html              # Image upload UI│   ├── templates/foods/├── foods/food_manager/```## 📋 Project Structure---- **Dataset Explorer**: View all foods and their statistics- **Easy Editing**: Web interface for ingredient and nutrition updates- **Structured Storage**: Food name, nutrition, ingredients, images### 💾 Complete Data Management- **Management Command**: Easy model training via CLI- **Auto Retraining**: Model learns from new food entries- **Transfer Learning**: MobileNetV2-based CNN for efficiency### 🧠 Self-Improving Model- **Dataset Ready**: Organize in ML-ready folder structure- **Batch Download**: Get 10+ images per food automatically- **Multi-Source**: Download images from Bing, Unsplash, and Pexels### 📸 Automatic Image Management- **Nutrition Data**: Automatic calculation of calories, protein, fat, carbs- **Structured JSON**: Clean JSON format for training and storage- **AI Completion**: Groq API auto-completes partial ingredient lists### 🎯 Intelligent Ingredients- **Smart Fallback**: For low-confidence predictions, ask user for confirmation- **Confidence Threshold**: Only accept predictions with ≥75% confidence- **Image Recognition**: Upload food photos → CNN model identifies the food### 🧠 AI-Powered Recognition## ✨ Key FeaturesA complete end-to-end Django application combining **Machine Learning**, **LLM AI**, and **image processing** to build an intelligent food management system.{% block title %}Search Foods - Smart Food Manager{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mb-5">
+    <div class="col-lg-8">
+        <div class="search-container card shadow-lg">
+            <div class="card-body p-5">
+                <h1 class="card-title text-center mb-4">🔍 Search Food</h1>
+                <p class="text-center text-muted mb-4">
+                    Enter a food name to check if it exists in our database.
+                    <br>If it doesn't exist, you can add it!
+                </p>
+
+                <form method="post" action="{% url 'search_food' %}">
+                    {% csrf_token %}
+                    <div class="input-group input-group-lg">
+                        {{ form.food_name }}
+                        <button class="btn btn-primary" type="submit">Search</button>
+                    </div>
+                    {% if form.food_name.errors %}
+                        <div class="alert alert-danger mt-2">
+                            {{ form.food_name.errors }}
+                        </div>
+                    {% endif %}
+                </form>
+
+                <hr class="my-5">
+
+                <h3 class="text-center mb-3">🤖 AI Features</h3>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <a href="{% url 'upload_image_for_recognition' %}" style="text-decoration: none; color: inherit;">
+                            <h5>📷 Image Recognition</h5>
+                            <p>Upload photo → AI identifies food</p>
+                        </a>
+                    </div>
+                    <div class="feature-card">
+                        <h5>🧠 Smart Ingredients</h5>
+                        <p>AI auto-completes ingredient lists</p>
+                    </div>
+                    <div class="feature-card">
+                        <h5>📸 Auto Images</h5>
+                        <p>Download from web sources</p>
+                    </div>
+                    <div class="feature-card">
+                        <h5>🧠 Model Training</h5>
+                        <p>Self-improving CNN recognition</p>
+                    </div>
+                </div>
+
+                <hr class="my-4">
+
+                <h3 class="text-center mb-3">📊 Additional Features</h3>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <h5>✅ Smart Search</h5>
+                        <p>Case-insensitive matching</p>
+                    </div>
+                    <div class="feature-card">
+                        <h5>📁 Organized Dataset</h5>
+                        <p>ML-ready structure</p>
+                    </div>
+                    <div class="feature-card">
+                        <h5>🍽️ Nutrition Info</h5>
+                        <p>Full nutritional data</p>
+                    </div>
+                    <div class="feature-card">
+                        <h5>💾 JSON Storage</h5>
+                        <p>Structured format</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-lg-12">
+        <div class="card">
+            <div class="card-header bg-light">
+                <h5 class="mb-0">💡 Complete Workflow</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>Option 1: Search by Name</h6>
+                        <ol>
+                            <li>Enter food name</li>
+                            <li>System searches database</li>
+                            <li>View details or add new</li>
+                            <li>Download images automatically</li>
+                        </ol>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Option 2: Upload Image (NEW!)</h6>
+                        <ol>
+                            <li>Upload food photo</li>
+                            <li>AI predicts food type</li>
+                            <li>AI completes ingredients</li>
+                            <li>Download related images</li>
+                            <li>Model learns & improves</li>
+                        </ol>
+                    </div>
+                </div>
+                <hr>
+                <div class="alert alert-success">
+                    <strong>🚀 New AI-Powered Workflow:</strong>
+                    <a href="{% url 'upload_image_for_recognition' %}" class="alert-link">
+                        Start by uploading a food image →
+                    </a>
+                    AI handles the rest (recognition, ingredients, images)!
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.feature-card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    margin: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+    border-color: #007bff;
+    box-shadow: 0 2px 8px rgba(0,123,255,0.15);
+    transform: translateY(-2px);
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0;
+}
+</style>
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends "foods/base.html" %}
+
+{% block title %}Add New Food - Smart Food Manager{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header bg-light">
+                <h3 class="mb-0">➕ Add New Food: <strong>{{ food_name }}</strong></h3>
+            </div>
+            <div class="card-body">
+                <p class="text-muted mb-4">
+                    This food doesn't exist in our database yet. 
+                    You can add it now and optionally download images automatically!
+                </p>
+
+                <form method="post" action="{% url 'add_food' %}">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label for="{{ form.food_name.id_for_label }}" class="form-label">Food Name</label>
+                        {{ form.food_name }}
+                        {% if form.food_name.errors %}
+                            <div class="alert alert-danger mt-2">{{ form.food_name.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="form-check">
+                            {{ form.download_images }}
+                            <label class="form-check-label" for="{{ form.download_images.id_for_label }}">
+                                {{ form.download_images.label }}
+                            </label>
+                        </div>
+                        <small class="text-muted d-block mt-2">
+                            When checked, images will be downloaded from Bing Images and saved to the dataset folder.
+                            This may take a minute or two.
+                        </small>
+                    </div>
+
+                    <hr>
+
+                    <div class="alert alert-info">
+                        <h6>📋 What happens next?</h6>
+                        <ul class="mb-0">
+                            <li>Food is added to the database</li>
+                            <li>Dataset folder created: <code>dataset/{{ food_name|lower|cut:" " }}/</code></li>
+                            <li>Images downloaded (if enabled)</li>
+                            <li>You can edit nutrition info and description later</li>
+                        </ul>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-success btn-lg">✅ Add Food</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="text-center mt-4">
+            <a href="{% url 'index' %}" class="btn btn-secondary">← Cancel</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

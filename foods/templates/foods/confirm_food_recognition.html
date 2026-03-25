@@ -1,0 +1,63 @@
+{% extends 'foods/base.html' %}
+{% load static %}
+
+{% block title %}Confirm Food Recognition - Food Manager{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-info text-white">
+                    <h3 class="mb-0"><i class="fas fa-question-circle"></i> Confirm Food Recognition</h3>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted">The AI model detected this food with <strong id="confidence-display">{{ confidence|floatformat:1 }}%</strong> confidence.</p>
+                    
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        <div class="form-group mb-4">
+                            <label for="food_name" class="form-label fw-bold">Food Name:</label>
+                            <input type="text" 
+                                   class="form-control form-control-lg" 
+                                   id="food_name" 
+                                   name="food_name" 
+                                   value="{{ food_name }}"
+                                   required>
+                            <small class="form-text text-muted">You can edit the food name before confirming</small>
+                        </div>
+                        
+                        {% if predictions %}
+                        <div class="alert alert-info mb-4">
+                            <h5 class="alert-heading"><i class="fas fa-robot"></i> AI Suggestions:</h5>
+                            <ul class="mb-0">
+                                {% for pred_name, pred_conf in predictions %}
+                                <li>
+                                    <strong>{{ pred_name }}</strong> - {{ pred_conf|floatformat:1 }}% confidence
+                                </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        {% endif %}
+                        
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="fas fa-check"></i> Confirm & Continue
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <hr>
+                    
+                    <p class="text-muted small">After confirming, you'll be able to edit the ingredients and download related images.</p>
+                    
+                    <a href="{% url 'upload_image_for_recognition' %}" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Upload Another Image
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
